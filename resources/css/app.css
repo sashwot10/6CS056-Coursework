@@ -4,6 +4,17 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Mukta', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Khand', ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #0E5A66;
+    --color-primary-tint: #DCEBEC;
+    --color-accent: #F0A202;
+    --color-ink: #12303A;
+    --color-muted: #4A626A;
+    --color-page: #F3F7F8;
+    --color-line: #CBD8DB;
+    --color-field: #6F868D;
+    --color-error: #B42318;
+    --color-success: #1E7A4C;
 }
