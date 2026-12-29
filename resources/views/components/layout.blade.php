@@ -3,6 +3,7 @@
 @php
     // One list for both navigations. A null route means the page is not built yet.
     // "icon" is the path of a 24 x 24 SVG icon.
+    // "active" lists other routes that also highlight the item.
     $navItems = [
         [
             'label' => 'Home',
@@ -26,7 +27,8 @@
         ],
         [
             'label' => 'Account',
-            'route' => null,
+            'route' => 'account',
+            'active' => ['login', 'register'],
             'icon' => 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM7 20.7V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.7',
         ],
     ];
@@ -54,10 +56,13 @@
             <nav aria-label="Main">
                 <ul class="flex gap-6">
                     @foreach ($navItems as $item)
+                        @php
+                            $isCurrent = $item['route'] && request()->routeIs($item['route'], ...$item['active'] ?? []);
+                        @endphp
                         <li>
                             @if ($item['route'])
                                 <a href="{{ route($item['route']) }}"
-                                    @if (request()->routeIs($item['route'])) aria-current="page" @endif
+                                    @if ($isCurrent) aria-current="page" @endif
                                     class="font-medium text-muted decoration-primary decoration-2 underline-offset-8 aria-[current=page]:text-primary aria-[current=page]:underline">
                                     {{ $item['label'] }}
                                 </a>
@@ -81,7 +86,7 @@
         <ul class="grid h-20 grid-cols-5">
             @foreach ($navItems as $item)
                 @php
-                    $isCurrent = $item['route'] && request()->routeIs($item['route']);
+                    $isCurrent = $item['route'] && request()->routeIs($item['route'], ...$item['active'] ?? []);
                     $tag = $item['route'] ? 'a' : 'span';
                 @endphp
                 <li>
