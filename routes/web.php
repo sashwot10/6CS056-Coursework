@@ -20,3 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/account', 'account')->name('account');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
+
+// "auth" must come first: it sends guests to login before "role" checks the user.
+Route::view('/admin', 'admin')->middleware(['auth', 'role:admin'])->name('admin');
+Route::view('/guide', 'guide')->middleware(['auth', 'role:guide,admin'])->name('guide');
